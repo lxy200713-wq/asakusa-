@@ -1,0 +1,310 @@
+/* Shared editorial typography and page margins for the Asakusa guide. */
+:root {
+  --journal-paper:#ffffff;
+  --journal-ink:#171717;
+  --journal-night:#111111;
+  --journal-seal:#606060;
+  --journal-rule:rgba(40,40,40,.23);
+  --journal-margin:max(clamp(20px,5vw,88px), (100vw - 1360px)/2);
+  --mincho:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+}
+body[data-topic],body:has(#food-app) {
+  --paper:var(--journal-paper);
+  --ink:var(--journal-ink);
+  --red:var(--journal-seal);
+  --line:var(--journal-rule);
+  background:var(--paper);
+}
+body[data-layout-hero] { --pad:var(--journal-margin) }
+body :is(#hero .h-hero,#gate .h-sec,#pathways .h-sec,#lessons .cur-head h2,#discover .h-sec,#eternity h2),
+body[data-topic] :is(h1,h2,.journey-step h3,.next-link h3),
+#food-app :is(h1,h2,.feature-paneltop strong,.feature-tiletext strong,.feature-detail h2) {
+  font-family:var(--mincho);
+  font-weight:500;
+  letter-spacing:.025em;
+  line-height:1.42;
+  text-wrap:balance;
+}
+#hero .h-hero .mask-line {padding-bottom:.09em}
+#hero .hero-sub {border-top:0;padding-top:0;max-width:30em;line-height:2}
+#hero .eyebrow, #hero .hero-cue {letter-spacing:.12em;font-size:11px}
+#hero .hero-actions a:first-child {border-color:currentColor;padding-bottom:9px}
+#hero .history-handle {background:#1c1c1cd9;border:0;border-radius:0;box-shadow:none;padding:19px 14px;letter-spacing:.2em;font-family:var(--mincho)}
+#hero .history-handle:hover {background:var(--journal-seal);transform:none}
+#sensoji-history :is(h2,h3) {font-family:var(--mincho)}
+#sensoji-history .history-timeline p {font-size:14px}
+#sensoji-history .history-ending {padding:0;border:0;background:none}
+#nav .brand-tx b,.site-header .brand,#food-app .head .brand {
+  font:500 clamp(12px,1vw,15px)/1.3 'Noto Sans JP',sans-serif;
+  letter-spacing:.17em;
+}
+#food-app .head,.site-header {padding-inline:var(--journal-margin);height:80px}
+#food-app .head {background:var(--journal-paper)}
+.site-header .brand,#food-app .head .brand {display:inline-flex;align-items:center;gap:11px}
+.site-header .brand svg,#food-app .head .brand svg {width:32px;height:32px;flex:none}
+.site-header .brand path,#food-app .head .brand path {stroke:currentColor}
+#food-app .head a:last-child,.site-header .header-back {font:400 12px/1.5 'Noto Sans JP',sans-serif;letter-spacing:.08em;border-bottom:1px solid currentColor;padding-bottom:4px}
+#gate {background:linear-gradient(#0a0a0a,var(--journal-night) 68%)}
+#pathways,.foot {background:var(--journal-night)}
+#lessons,#discover {background:var(--journal-paper)}
+#gate .sec-head,#pathways .sec-head,#lessons .sec-head,#discover .sec-head {margin-bottom:clamp(30px,4vw,68px)}
+#gate .today-grid h3,#discover .info-card h3,#lessons .les h3,.experience-gallery .hero-caption h3 {
+  font-family:var(--mincho);letter-spacing:.04em;font-weight:500
+}
+#lessons .cur .les .les-visual,#discover .featured-band .info-card:before,
+#discover .season-photo,#pathways .experience-gallery :is(.hero-photo,.preview-photo),
+#food-app .feature-panel,#food-app .feature-tile,#food-app .feature-image {
+  border-radius:2px;box-shadow:none;border:0;
+}
+#discover .map-side {background:transparent;border:0;border-bottom:1px solid var(--journal-rule);padding-inline:0}
+#discover .map-canvas {border:0}
+#food-app main {width:min(calc(100% - 2 * var(--journal-margin)),1600px)}
+#food-app .feature-panel {padding:0;background:none;backdrop-filter:none}
+#food-app .feature-paneltop {padding-top:22px;border-top:1px solid var(--journal-rule)}
+#food-app .feature-tile {background:none;transform:none}
+#food-app .feature-tiletext {padding:16px 0 10px}
+#food-app .feature-grid {gap:clamp(16px,2vw,32px)}
+#food-app .feature-image {width:100%;height:auto;aspect-ratio:1.16}
+#food-app .feature-image img {height:100%;width:100%;object-fit:cover;transition:transform .65s}
+#food-app .feature-tile:hover img {transform:scale(1.045)}
+#food-app .feature-dish {left:0;bottom:0;right:auto;background:#111111eb;color:#fafafa;border-radius:0;box-shadow:none;font-weight:400;letter-spacing:.06em}
+#food-app .feature-meta {border-color:var(--journal-rule)}
+#food-app .feature-kicker,.craft-eyebrow {color:var(--journal-seal);letter-spacing:.15em}
+@media(max-width:700px) {
+  #hero .history-handle {padding:14px 9px}
+  #hero .h-hero {font-size:clamp(22px,6.15vw,34px)}
+  #hero .hero-sub {max-width:85%;font-size:13px}
+  #food-app .head,.site-header {height:66px;padding-inline:18px}
+  .site-header .brand,#food-app .head .brand {gap:6px;letter-spacing:.09em}
+  .site-header .header-back,#food-app .head a:last-child {font-size:10px}
+  #food-app .feature-tile {flex-basis:76vw}
+}
+
+#food-app .feature-paneltop{margin-bottom:12px;padding-top:14px}
+#food-app .feature-heading h2{font-size:clamp(32px,3.6vw,54px)}
+#food-app .feature-tile .feature-type{display:none}
+@media(max-width:700px){
+  body[data-topic="craft"] .hero-img{object-position:71% center}
+  body[data-topic="craft"] .hero:after{background:linear-gradient(90deg,#0c0c0cca,transparent 80%),linear-gradient(0deg,#0c0c0c66,transparent 50%)}
+  #food-app .feature-heading{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+  #food-app .feature-heading p{font-size:12px}
+}
+
+/* A facing page for the title and a full photographic plate. */
+#experience-root .site-header {
+  position:relative;color:var(--journal-ink);border-bottom:1px solid var(--journal-rule);
+  background:var(--journal-paper)
+}
+#experience-root .site-header a {text-shadow:none}
+#experience-root .footer svg {width:28px;vertical-align:middle;margin-right:10px}
+#experience-root .hero {
+  display:grid;grid-template-columns:39% 61%;align-items:stretch;
+  width:min(100% - 2 * var(--journal-margin),1480px);
+  margin:clamp(24px,3vw,54px) auto 0;
+  height:clamp(540px,77svh,920px);min-height:0;
+  background:var(--journal-paper);color:var(--journal-ink)
+}
+#experience-root .hero:after {display:none}
+#experience-root .hero-img {
+  position:static;grid-area:1/2;width:100%;height:100%;min-height:0;min-width:0;
+  object-fit:cover;object-position:var(--hero-position); 
+}
+body[data-topic="craft"] #experience-root .hero-img {object-position:79% center}
+#experience-root .hero-inner {
+  grid-area:1/1;display:grid;grid-template-rows:auto 1fr auto;align-items:center;
+  width:100%;padding:8px 12% 12px 0;margin:0;gap:24px;min-height:0
+}
+#experience-root .hero-kicker,#food-app .feature-kicker {
+  display:flex;align-items:center;gap:13px;color:var(--journal-seal);
+  font:500 12px/1.7 'Noto Sans JP',sans-serif;letter-spacing:.17em
+}
+#experience-root .hero-kicker:before,#food-app .feature-kicker:before {
+  content:"";width:24px;height:1px;background:currentColor
+}
+#experience-root .hero h1 {
+  justify-self:center;writing-mode:vertical-rl;text-orientation:upright;
+  margin:0;font-size:clamp(38px,min(4.25vw,7.2svh),76px);
+  line-height:1.52;letter-spacing:.08em;white-space:nowrap;text-wrap:nowrap;
+  text-shadow:none;color:inherit;max-width:none
+}
+#experience-root .hero-lead {
+  border-top:1px solid var(--journal-rule);padding-top:18px;max-width:none;
+  color:var(--journal-ink);font-size:clamp(14px,1.05vw,18px);line-height:2;letter-spacing:.05em
+}
+#experience-root .content {width:min(100% - 2 * var(--journal-margin),1360px)}
+#experience-root .intro {grid-template-columns:1fr 1fr;align-items:center;padding-block:clamp(72px,9vw,144px)}
+#experience-root .intro p {align-self:center;max-width:34em}
+#experience-root :is(.intro,.journey-step,.culture-copy,.craft-opening,.craft-process-list,.craft-era) p {
+  font-size:clamp(15px,1.07vw,18px);line-height:2.12;letter-spacing:.035em;font-weight:400
+}
+#experience-root .journey-step b {font:italic 24px Georgia,serif;padding:0}
+#experience-root .culture {background:var(--journal-night)}
+#experience-root .culture-media {min-width:0}
+#experience-root .culture-media img {position:absolute;inset:0;min-height:0}
+#experience-root .next-grid {gap:clamp(18px,3vw,52px)}
+#experience-root .next-link {min-height:0;aspect-ratio:1.55}
+#experience-root .next-link span {font-family:var(--mincho);letter-spacing:.08em}
+#experience-root .footer {background:var(--journal-night);color:var(--journal-paper)}
+#experience-root .craft-index {margin-top:22px}
+#experience-root :is(.hero-img,.culture-media img,.next-link img,.craft-opening img,.craft-process-image img),
+#pathways .stage img,#gate .gate-photo img,#discover .season-photo img,#food-app .feature-image img {
+  filter:saturate(.87) contrast(1.035) brightness(.99)
+}
+@media(min-width:901px){
+  body[data-layout-story="b"] #gate .gate-grid {
+    display:grid;grid-template-columns:51% 1fr;grid-template-rows:1fr 1fr;
+    align-items:center;column-gap:8vw;row-gap:28px
+  }
+  body[data-layout-story="b"] #gate .gate-photo {grid-area:1/1/3/2;aspect-ratio:4/4.5;margin:0}
+  body[data-layout-story="b"] #gate .gate-grid h2 {grid-area:1/2;align-self:end;line-height:1.55;font-size:clamp(34px,3.55vw,64px)}
+  body[data-layout-story="b"] #gate .gate-copy {grid-area:2/2;align-self:start;padding:0}
+  #gate .gate-copy .lead {max-width:22em;font-size:clamp(15px,1.22vw,20px);line-height:2}
+  #pathways .experience-gallery .stage {grid-template-columns:1.5fr 1fr;gap:clamp(16px,2vw,34px);height:clamp(520px,54vw,850px)}
+  #pathways .preview-stack {gap:clamp(16px,2vw,34px)}
+}
+#pathways .experience-gallery .hero-copy h3,#pathways .preview-photo span,
+#discover .season-slide h3,#discover .map-side h3 {font-family:var(--mincho);font-weight:500;letter-spacing:.05em}
+#discover .featured-band .info-card:before {filter:saturate(.87);aspect-ratio:1.35;height:auto}
+#food-app .map {border:0;box-shadow:none;border-radius:0}
+#food-app .feature-chips button {background:none;border:0;border-bottom:1px solid transparent;border-radius:0;padding:9px 10px;font-size:13px;color:var(--journal-ink)}
+#food-app .feature-chips button.on {border-color:var(--journal-seal);color:var(--journal-seal)}
+#food-app .feature-heading {margin-bottom:clamp(20px,2.4vw,40px)}
+#food-app .feature-heading h2 {line-height:1.5;letter-spacing:.045em}
+#food-app .feature-tiletext strong {font-size:clamp(18px,1.42vw,25px);line-height:1.55}
+#food-app .feature-index {display:none}
+#food-app .feature-dish {font:500 13px/1.5 var(--mincho);padding:9px 14px}
+#food-app .feature-meta {font-size:13px;padding-top:14px}
+#food-app .feature-note {font-size:14px;line-height:1.85}
+@media(max-width:900px){
+  #experience-root .hero {height:auto;display:flex;flex-direction:column;margin-top:20px}
+  #experience-root .hero-img {height:clamp(300px,50svh,600px);object-position:center 52%}
+  #experience-root .hero-inner {display:block;height:auto;padding:26px 0 30px;border-bottom:1px solid var(--journal-rule)}
+  #experience-root .hero h1 {writing-mode:horizontal-tb;white-space:normal;margin:10px 0;font-size:clamp(26px,7.5vw,46px);letter-spacing:.01em}
+  #experience-root .hero-lead {border:0;padding:0;font-size:14px}
+  #experience-root .intro {grid-template-columns:1fr;gap:22px;padding-block:56px}
+  #experience-root .culture-media {aspect-ratio:1.22}
+  #experience-root .culture-copy {padding:44px var(--journal-margin)}
+  #experience-root .journey-step {grid-template-columns:34px 1fr;gap:12px}
+  #experience-root .next-link span {padding:20px}
+  #experience-root .craft-index {margin-top:0}
+}
+@media(max-width:900px){
+  #experience-root .hero h1 {justify-self:start;text-align:left;text-wrap:wrap}
+  #experience-root .hero h1 br {display:none}
+  #experience-root .hero h1 {font-size:clamp(25px,7.15vw,46px)}
+}
+#pathways .experience-intro h2,#discover .section-intro h2 {max-width:none}
+@media(max-width:700px){
+  #pathways .experience-intro h2,#discover .section-intro h2,#lessons .cur-head h2 {font-size:clamp(24px,6.6vw,35px)}
+  #pathways .experience-intro,#discover .section-intro,#lessons .cur-head {gap:16px;margin-bottom:24px}
+  #lessons .cur-controls {margin:0 0 16px}
+  #discover .body-lg,#lessons .body-lg,#pathways .body-lg {font-size:14px;line-height:1.9}
+}
+#experience-root .footer {flex-wrap:wrap}
+#experience-root .craft-forms-image img[src$="edo-display.jpg"]{height:auto;object-fit:contain;max-width:640px;margin:auto}
+#pathways .hero-photo img[src$="edo-kiriko-cover-v2.png"]{object-position:78% center}
+#pathways .hero-photo img[src$="asakusa-twilight.jpg"]{object-position:50% 39%}
+#discover .season-photo img[src$="season-spring.jpg"]{object-position:50% 40%}
+#discover .season-photo img[src$="season-autumn.jpg"]{object-position:50% 57%}
+/* One content column shared by the navigation, feature and reading sections. */
+:root {
+  --ui-radius:clamp(14px,1.4vw,22px);
+  --ui-shadow:0 1px 3px #0000000a,0 9px 28px -14px #00000036;
+}
+#experience-root .site-header,#food-app .head {
+  height:72px;padding-inline:var(--journal-margin);background:#fff;color:#171717;border-bottom:1px solid #ececec
+}
+#experience-root .site-header .header-back,#food-app .head a:last-child {
+  display:inline-flex;align-items:center;gap:8px;min-height:38px;
+  padding:0 16px;border:1px solid #e6e6e6;background:#fff;border-radius:24px;
+  font-size:13px;font-weight:500;letter-spacing:0;box-shadow:0 2px 4px #00000007
+}
+:is(.brand,.footer a) svg circle {fill:currentColor}
+#experience-root .hero,#experience-root .content,#food-app main {
+  width:auto;max-width:none;margin-inline:var(--journal-margin)
+}
+#experience-root .hero {
+  grid-template-columns:minmax(0, .79fr) minmax(0,1.21fr);
+  height:clamp(440px,43vw,640px);margin-top:clamp(30px,4vw,64px);overflow:visible;
+  background:white
+}
+#experience-root .hero-inner {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:0;text-align:left;padding:0 24px 0 0;margin:0;width:100%;height:auto
+}
+#experience-root .hero h1 {
+  writing-mode:horizontal-tb;white-space:normal;letter-spacing:-.045em;
+  font:600 clamp(36px,3.95vw,62px)/1.32 var(--mincho);
+  color:#161616;margin:16px 0;text-align:left;text-wrap:wrap
+}
+#experience-root .hero-kicker,#food-app .feature-kicker {
+  display:block;letter-spacing:.06em;color:#666;font-size:13px;font-weight:500
+}
+#experience-root .hero-kicker:before,#food-app .feature-kicker:before {display:none}
+#experience-root .hero-lead {font-size:clamp(15px,1.17vw,18px);color:#595959;padding:0;border:0;letter-spacing:.005em;line-height:1.85}
+.read-on {
+  background:#151515;color:white;display:inline-flex;align-items:center;gap:24px;
+  font:500 14px/1 var(--mincho);padding:0 21px;height:46px;border-radius:24px;
+  margin-top:32px;box-shadow:0 4px 10px #0001;transition:background .2s
+}
+.read-on span{font-size:18px}
+.read-on:hover {background:#383838}
+#experience-root .site-header .header-back:hover,#food-app .head a:last-child:hover{opacity:1;background:#f5f5f5}
+#experience-root :is(.hero-img,.next-link,.craft-opening-image img,.craft-process-image img,.craft-forms-image img),
+#food-app :is(.feature-image,.map,.feature-detail),
+body[data-layout-story="b"] #gate .gate-photo,#pathways .stage :is(.hero-photo,.preview-photo),
+#lessons .cur .les .les-visual,#discover :is(.season-photo,.map-canvas),#discover .featured-band .info-card:before {
+  border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)
+}
+#experience-root .hero-img {object-position:var(--hero-position);overflow:hidden}
+#experience-root .intro {padding-block:clamp(64px,7vw,110px)}
+#experience-root :is(.intro h2,.journey h2,.visit h2,.next h2,.culture h2,.craft-section-head h2,.craft-opening h2),
+body[data-layout-hero] .page :is(.h-sec,.section-intro h2),#food-app :is(h1,h2) {
+  font:600 clamp(26px,2.6vw,42px)/1.45 var(--mincho);letter-spacing:-.025em
+}
+#experience-root .journey-step b {font:500 14px/2 var(--mincho);color:#737373}
+#experience-root .journey-step h3 {font-size:clamp(19px,1.6vw,26px);font-weight:600;letter-spacing:0}
+#experience-root .visit-grid {background:#f6f6f6;border:0;border-radius:var(--ui-radius);padding:24px 0}
+#experience-root .visit-item {padding:8px 26px;min-height:0}
+#experience-root .visit-item strong {margin-top:12px}
+#experience-root .footer {padding-inline:var(--journal-margin)}
+#food-app {--paper:#fff;--ink:#181818;--muted:#626262;--red:#333;--line:#e8e8e8;background:#fff;color:#181818}
+#food-app .feature-chips button,#discover .map-filters button {border:none;border-radius:30px;padding:10px 17px;color:#444!important;background:#f4f4f4}
+#food-app .feature-chips button.on,#discover .map-filters button.is-active {background:#161616;color:#fff!important}
+#food-app .feature-tile {overflow:visible}
+#food-app .feature-grid {padding-top:10px}
+#food-app .feature-dish {bottom:12px;left:12px;border-radius:9px;padding:7px 11px;background:#111d;backdrop-filter:blur(10px)}
+#food-app .feature-meta {color:#555}
+#food-app .feature-tiletext strong {font-weight:600;letter-spacing:0}
+#nav.stuck {background:#fffffff5;box-shadow:0 1px 0 #0001}
+#hero .history-handle {border-radius:14px 0 0 14px;background:#111c}
+#hero .history-handle:hover {background:#111}
+@media(max-width:900px) {
+  #experience-root .hero {height:auto;gap:26px;margin-top:22px}
+  #experience-root .hero-inner {padding:0 0 32px}
+  #experience-root .hero h1 {font-size:clamp(29px,6.8vw,42px);margin:10px 0}
+  #experience-root .hero-img {height:clamp(268px,43svh,490px)}
+  #experience-root .site-header,#food-app .head {height:64px}
+  #experience-root .site-header .header-back,#food-app .head a:last-child {font-size:12px;padding:0 12px;min-height:34px}
+  .read-on {margin-top:21px;height:42px}
+  #experience-root .visit-item {padding:18px 20px}
+  #experience-root .visit-grid {padding:0}
+}
+#discover .map-panel {max-width:1000px;margin-inline:auto}
+#discover .map-canvas {aspect-ratio:1000/1120;background:#fcfcfa}
+#discover .map-study {filter:none}
+#discover .map-plate-title {top:2%;left:2%;font-size:clamp(12px,1.5vw,19px);padding:6px;background:white;box-shadow:none}
+#discover .map-compass {top:2%;right:3%}
+#food-app .map {max-width:1000px;margin-inline:auto}
+#food-app .canvas {width:max(100%,900px);height:auto;aspect-ratio:1000/1120}
+#food-app .art {object-fit:contain;filter:none}
+@media(max-width:700px){
+ #discover .map-plate-title small,#discover .map-point span {display:none}
+ #discover .map-plate-title {padding:2px}
+ #discover .map-compass b {width:22px;height:22px}
+ #discover .map-canvas {min-width:560px}
+ #discover .map-panel {display:block;overflow-x:auto}
+ #discover .map-side {position:sticky;left:0;width:100%}
+}
+#discover .map-plate-title,#discover .map-compass {display:none}
+#discover .map-plate-title,#discover .map-compass {display:none}
